@@ -1,0 +1,12 @@
+.env
+**/target/
+**/node_modules/
+**/dist/
+**/.angular/
+.idea/
+*.iml
+*.log
+logs*.txt
+*.pptx
+.DS_Store
+Thumbs.db

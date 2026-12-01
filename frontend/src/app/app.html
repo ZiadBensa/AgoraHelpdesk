@@ -1,0 +1,38 @@
+@if (auth.currentUser(); as user) {
+  <header style="background: var(--bg-header); color: #ffffff; border-bottom: 2px solid var(--primary); padding: 0.6rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+    <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;">
+      <strong style="letter-spacing: 0.04em; font-size: 14px;">AGORA HELPDESK</strong>
+      <nav style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+        @if (auth.hasRole('CLIENT')) {
+          <a routerLink="/client" style="color: #e5e7eb; text-decoration: none; font-size: 13px; font-weight: 600;">Espace Client</a>
+        }
+        @if (auth.hasRole('DISPATCHER')) {
+          <a routerLink="/dispatch" style="color: #e5e7eb; text-decoration: none; font-size: 13px; font-weight: 600;">Cadrage (Tous les tickets)</a>
+        }
+        @if (auth.hasRole('TECHNICIAN')) {
+          <a routerLink="/tech" style="color: #e5e7eb; text-decoration: none; font-size: 13px; font-weight: 600;">Mes Interventions</a>
+        }
+        @if (auth.hasRole('COORDINATOR') || auth.hasRole('DIRECTOR') || auth.hasRole('SUPER_ADMIN')) {
+          <a routerLink="/management" style="color: #e5e7eb; text-decoration: none; font-size: 13px; font-weight: 600;">Direction &amp; Projets</a>
+        }
+        @if (auth.hasRole('SUPER_ADMIN')) {
+          <a routerLink="/admin" style="color: #93c5fd; text-decoration: none; font-size: 13px; font-weight: 700;">Panneau Super Admin</a>
+        }
+      </nav>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 12px;">
+      <span>
+        <strong>{{ user.fullName }}</strong>
+        <span style="color: #9ca3af;"> ({{ user.roles.join(', ') }})</span>
+      </span>
+      <button type="button" class="btn" style="padding: 0.25rem 0.65rem; font-size: 12px;" (click)="auth.logout()">
+        Déconnexion
+      </button>
+    </div>
+  </header>
+}
+
+<main>
+  <router-outlet />
+</main>
